@@ -1,0 +1,20 @@
+{
+  "name": "GreenJet EV",
+  "short_name": "GreenJet",
+  "start_url": "/greenjet-ev/",
+  "display": "standalone",
+  "background_color": "#07110c",
+  "theme_color": "#07110c",
+  "icons": [
+    {
+      "src": "/greenjet-ev/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/greenjet-ev/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
