@@ -114,7 +114,7 @@ function hero(i, user) {
   clearTimeout(hTimer); hTimer = setTimeout(() => hero(hi + 1, false), 6000);
 }
 $$(".hs").forEach(b => b.onclick = () => hero(+b.dataset.i, true));
-$("#hExplore").onclick = () => model($("#hExplore").dataset.model || "lark");
+
 hero(0);
 
 /* ---------- Ribbon ---------- */
@@ -140,8 +140,10 @@ function model(k) {
   }, 220);
   $$("#mTabs button").forEach(b => b.classList.toggle("on", b.dataset.k === k));
 }
-$$("#mTabs button").forEach(b => b.onclick = () => model(b.dataset.k));
-$$("[data-model]").forEach(a => a.addEventListener("click", () => model(a.dataset.model)));
+const showPanel = () => { const off = 92 + $("#mTabs").offsetHeight + 20; const y = $("#mPanel").getBoundingClientRect().top + scrollY - off; if (Math.abs(scrollY - y) > 40) scrollTo({ top: y, behavior: "smooth" }); };
+$$("#mTabs button").forEach(b => b.onclick = () => { model(b.dataset.k); showPanel(); });
+$("#hExplore").onclick = e => { e.preventDefault(); model($("#hExplore").dataset.model || "lark"); showPanel(); };
+$$("[data-model]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); model(a.dataset.model); showPanel(); }));
 model("lark");
 
 /* ---------- Features / Why / FAQ ---------- */
