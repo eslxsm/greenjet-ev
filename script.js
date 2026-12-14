@@ -36,25 +36,34 @@ const paintIcons = (root = document) => root.querySelectorAll("i[data-i]").forEa
 /* ---------- Data (from GreenJet spec sheets) ---------- */
 const COLORS = {
   "Dark Green": "#0f5132", "Misty Grey": "#8a8f94", "Sky Blue": "#7fb3ff", "Pista Green": "#4cc9c0",
-  "Cherry Red": "#c8261b", "White": "#f5f5f5", "Blue": "#2457d6", "Green": "#2e8b57", "Red": "#d33a2c", "Pink": "#f19bb0"
+  "Cherry Red": "#c8261b", "White": "#f5f5f5", "Blue": "#2457d6", "Green": "#2e8b57", "Red": "#d33a2c", "Pink": "#f19bb0",
+  "Peacock Green": "#0e6e5f", "Grey": "#7d8084", "Black": "#1c1f1e"
 };
 const M = [
   { key: "lark", name: "Lark", tag: "Timeless styling. Effortless electric.", glow: "#5fbf9a",
     desc: "A classic family scooter with a premium round LED headlamp, a 12-inch wheel set and a roomy floorboard. Comfortable every day, elegant everywhere.",
     colors: ["Dark Green", "Misty Grey", "Sky Blue", "Pista Green"],
-    dim: "1150 × 1920 × 710", load: 200, tyre: "12\" / 12\"", volt: "60V / 72V", lamp: "LED" },
+    dim: "1150 × 1920 × 710", load: 200, tyre: "12\" / 12\"", volt: "60V / 72V", lamp: "LED", weight: "69 kg", brakes: "Disc / Drum" },
   { key: "zyro", name: "Zyro", tag: "Bold lines. Brighter nights.", glow: "#38c6c6",
     desc: "Sharp, chrome-accented design with an LED projector headlamp. Zyro turns heads on every street and carries up to 200 kg.",
     colors: ["Misty Grey", "Sky Blue", "Pista Green", "Cherry Red", "Dark Green"],
-    dim: "1150 × 1920 × 710", load: 200, tyre: "12\" / 12\"", volt: "60V / 72V", lamp: "LED / Projector" },
+    dim: "1150 × 1920 × 710", load: 200, tyre: "12\" / 12\"", volt: "60V / 72V", lamp: "LED / Projector", weight: "69 kg", brakes: "Disc / Drum" },
   { key: "bharat", name: "Bharat", tag: "Sporty. Agile. Made for India.", glow: "#e0524a",
     desc: "A sporty scooter with aggressive styling, a parking switch and voltage options from 48V to 72V, built for India's roads.",
     colors: ["White", "Blue", "Misty Grey", "Green", "Red", "Sky Blue"],
-    dim: "1130 × 1880 × 690", load: 185, tyre: "12\" / 10\"", volt: "48V / 60V / 72V", lamp: "LED" },
+    dim: "1130 × 1880 × 690", load: 185, tyre: "12\" / 10\"", volt: "48V / 60V / 72V", lamp: "LED", weight: "62 kg", brakes: "Disc / Drum" },
   { key: "spark", name: "Spark", tag: "Compact. Light. City-smart.", glow: "#4f7dff",
     desc: "Nimble and easy to handle, Spark is the ideal city commuter, with a parking switch, cruise control and Eco, City and Sports modes.",
     colors: ["Pink", "Misty Grey", "Sky Blue", "Pista Green"],
-    dim: "1130 × 1880 × 690", load: 200, tyre: "10\" / 10\"", volt: "48V / 60V / 72V", lamp: "LED" }
+    dim: "1130 × 1880 × 690", load: 200, tyre: "10\" / 10\"", volt: "48V / 60V / 72V", lamp: "LED", weight: "62 kg", brakes: "Disc / Drum" },
+  { key: "sport", name: "Sport", tag: "Sharp looks. Sporty heart.", glow: "#9aa7b8",
+    desc: "Sharp, sporty styling with a bold LED headlamp, a choice of 10- or 12-inch front wheel and voltage options from 48V to 72V. Made for riders who like to stand out.",
+    colors: ["Peacock Green", "Pista Green", "Red", "Grey", "Blue"],
+    dim: "1130 × 1880 × 690", load: 185, tyre: "10/12\" / 10\"", volt: "48V / 60V / 72V", lamp: "LED", weight: "62 kg", brakes: "Disc / Drum" },
+  { key: "yak", name: "Yak", tag: "Built to carry. Built to earn.", glow: "#2bd46b",
+    desc: "A heavy-duty utility e-scooter with a front basket, a long cargo carrier and disc brakes at both ends. It carries up to 350 kg, ideal for deliveries, shops and small businesses.",
+    colors: ["Black"],
+    dim: "1150 × 1920 × 710", load: 350, tyre: "12\" / 12\"", volt: "60V / 72V", lamp: "LED", weight: "85.6 kg", brakes: "Disc / Disc" }
 ];
 const FEATURES = [
   ["disc", "Front Disc / Rear Drum", "Reliable stopping power in stop-and-go traffic."],
@@ -79,9 +88,9 @@ const WHY = [
 const FAQ = [
   ["Do I need a driving licence to ride a GreenJet?", "No. All GreenJet models are Non-RTO low-speed electric scooters, so you need no driving licence, number plate or insurance."],
   ["How long does charging take?", "A lead-acid battery charges fully in about 6–8 hours. A lithium (NMC) battery takes about 3–5 hours. Any standard home socket works."],
-  ["Which battery options are available?", "Choose from Lead Acid, LNMC, LMFP and LFP batteries. Operating voltage is 60V/72V on Lark and Zyro, and 48V/60V/72V on Bharat and Spark."],
-  ["How much weight can it carry?", "Lark, Zyro and Spark carry up to 200 kg. Bharat carries up to 185 kg, which is plenty for a rider and pillion."],
-  ["What colours are available?", "Colours vary by model and include Dark Green, Misty Grey, Sky Blue, Pista Green, Cherry Red, White, Blue, Red and Pink. Check each model above."],
+  ["Which battery options are available?", "Choose from Lead Acid, LNMC, LMFP and LFP batteries. Operating voltage is 60V/72V on Lark, Zyro and Yak, and 48V/60V/72V on Bharat, Spark and Sport."],
+  ["How much weight can it carry?", "Lark, Zyro and Spark carry up to 200 kg, and Bharat and Sport up to 185 kg. The Yak utility scooter carries up to 350 kg, built for deliveries and business use."],
+  ["What colours are available?", "Colours vary by model and include Dark Green, Misty Grey, Sky Blue, Pista Green, Cherry Red, Peacock Green, White, Blue, Red, Grey and Pink. Check each model above."],
   ["How do I become a GreenJet dealer?", "Tap 'Apply for Dealership' or send us a WhatsApp message on 93454 21117. Our team will share the partnership details."]
 ];
 
@@ -105,7 +114,7 @@ function hero(i, user) {
     $("#hName").textContent = m.name; $("#hTag").textContent = m.tag;
     $("#hExplore").textContent = `Explore ${m.name}`; $("#hExplore").dataset.model = m.key;
     $("#hStats").innerHTML = [
-      [m.load + " kg", "Max load"], [m.volt, "Voltage"], ["170 mm", "Ground clearance"], [m.tyre, "Tyres F / R"]
+      [m.load + " kg", "Max load"], [m.volt, "Voltage"], [m.tyre, "Tyres F / R"]
     ].map(s => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
     $("#heroGlow").style.setProperty("--glow", m.glow);
     img.classList.add("in"); $(".hero-copy").classList.add("in");
@@ -118,7 +127,7 @@ $$(".hs").forEach(b => b.onclick = () => hero(+b.dataset.i, true));
 hero(0);
 
 /* ---------- Ribbon ---------- */
-const rib = ["No Licence Needed", "No Number Plate", "No Insurance", "Charge at Home", "Up to 200 kg Load", "Eco · City · Sports Modes", "Zero Emissions"];
+const rib = ["No Licence Needed", "No Number Plate", "No Insurance", "Charge at Home", "Up to 350 kg Load", "Eco · City · Sports Modes", "Zero Emissions"];
 $("#ribbon").innerHTML = [...rib, ...rib, ...rib, ...rib].map(t => `<span>${t}</span>${svg("sparkle", "sp")}`).join("");
 
 /* ---------- Models ---------- */
@@ -134,11 +143,13 @@ function model(k) {
     $$("#mSw .sw").forEach(s => s.onclick = () => { $$("#mSw .sw").forEach(x => x.classList.remove("on")); s.classList.add("on"); $("#mColor").textContent = s.dataset.c; });
     $("#mSpecs").innerHTML = [
       ["weight", m.load + " kg", "Max load"], ["battery", m.volt, "Voltage"], ["tyre", m.tyre, "Tyres F / R"],
-      ["led", m.lamp, "Headlamp"], ["frame", m.dim, "H × L × W (mm)"], ["disc", "Disc / Drum", "Brakes F / R"]
+      ["led", m.lamp, "Headlamp"], ["weight", m.weight, "Weight (w/o battery)"], ["disc", m.brakes, "Brakes F / R"]
     ].map(s => `<div class="spec">${svg(s[0])}<div><b>${s[1]}</b><span>${s[2]}</span></div></div>`).join("");
     p.classList.remove("swap");
   }, 220);
   $$("#mTabs button").forEach(b => b.classList.toggle("on", b.dataset.k === k));
+  const tabs = $("#mTabs"), act = tabs.querySelector(".on");
+  if (act && tabs.scrollWidth > tabs.clientWidth) tabs.scrollTo({ left: act.offsetLeft - (tabs.clientWidth - act.offsetWidth) / 2, behavior: "smooth" });
 }
 const showPanel = () => { const off = 92 + $("#mTabs").offsetHeight + 20; const y = $("#mPanel").getBoundingClientRect().top + scrollY - off; if (Math.abs(scrollY - y) > 40) scrollTo({ top: y, behavior: "smooth" }); };
 $$("#mTabs button").forEach(b => b.onclick = () => { model(b.dataset.k); showPanel(); });
@@ -156,7 +167,7 @@ $$(".qa .q").forEach(b => b.onclick = () => b.parentElement.classList.toggle("op
 const rows = [
   ["Dimensions H×L×W (mm)", m => m.dim], ["Max load", m => m.load + " kg"], ["Tyres (F / R)", m => m.tyre],
   ["Voltage", m => m.volt], ["Headlamp", m => m.lamp], ["Ground clearance", () => "170 mm"], ["Seat height", () => "770 mm"],
-  ["Weight (without battery)", () => "54.6 kg"], ["Parking switch", m => (m.key === "bharat" || m.key === "spark") ? "✓" : "—"],
+  ["Weight (without battery)", m => m.weight], ["Brakes (F / R)", m => m.brakes], ["Parking switch", m => (m.key === "bharat" || m.key === "spark") ? "✓" : "—"],
   ["Colours", m => `<span class="dots">${m.colors.map(c => `<i style="background:${COLORS[c]}" title="${c}"></i>`).join("")}</span>`]
 ];
 $("#cTable").innerHTML = `<thead><tr><th></th>${M.map(m => `<th><img src="assets/${m.key}.webp" alt=""><span>${m.name}</span></th>`).join("")}</tr></thead>
