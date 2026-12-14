@@ -165,9 +165,9 @@ $$(".qa .q").forEach(b => b.onclick = () => b.parentElement.classList.toggle("op
 
 /* ---------- Compare ---------- */
 const rows = [
-  ["Dimensions H×L×W (mm)", m => m.dim], ["Max load", m => m.load + " kg"], ["Tyres (F / R)", m => m.tyre],
-  ["Voltage", m => m.volt], ["Headlamp", m => m.lamp], ["Ground clearance", () => "170 mm"], ["Seat height", () => "770 mm"],
-  ["Weight (without battery)", m => m.weight || "—"], ["Brakes (F / R)", m => m.brakes], ["Parking switch", m => (m.key === "bharat" || m.key === "spark") ? "✓" : "—"],
+  ["Size H×L×W (mm)", m => m.dim], ["Max load", m => m.load + " kg"], ["Tyres F / R", m => m.tyre],
+  ["Voltage", m => m.volt], ["Headlamp", m => m.lamp], ["Brakes F / R", m => m.brakes],
+  ["Weight (no battery)", m => m.weight || "—"], ["Parking switch", m => (m.key === "bharat" || m.key === "spark") ? "✓" : "—"],
   ["Colours", m => `<span class="dots">${m.colors.map(c => `<i style="background:${COLORS[c]}" title="${c}"></i>`).join("")}</span>`]
 ];
 $("#cTable").innerHTML = `<thead><tr><th></th>${M.map(m => `<th><img src="assets/${m.key}.webp" alt=""><span>${m.name}</span></th>`).join("")}</tr></thead>

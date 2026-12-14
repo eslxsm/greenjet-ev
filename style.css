@@ -381,3 +381,35 @@ h2 { font-size: clamp(34px, 4.6vw, 58px); font-weight: 700; line-height: 1.06; l
 
 .ctable td { white-space: nowrap; }
 .ctable { min-width: 1180px; }
+
+/* ---------- Compact compare: whole table on one screen ---------- */
+.compare { padding: 80px 0; }
+.compare .sec-head { margin-bottom: 28px; }
+.compare .sec-head h2 { font-size: clamp(30px, 3.6vw, 44px); }
+.compare .sec-head p { font-size: 15.5px; margin-top: 10px; }
+.ctable { font-size: 14px; min-width: 980px; table-layout: fixed; }
+.ctable th, .ctable td { padding: 9px 14px; }
+.ctable thead th { padding-top: 14px; padding-bottom: 12px; }
+.ctable thead img { height: 64px; margin-bottom: 6px; object-position: left bottom; }
+.ctable thead span { font-size: 16px; }
+.ctable td:first-child, .ctable th:first-child { width: 170px; font-size: 13px; }
+.ctable td { white-space: normal; line-height: 1.35; }
+.dots i { width: 15px; height: 15px; }
+.dots { gap: 5px; }
+/* label column stays visible while swiping sideways on phones */
+.ctable td:first-child, .ctable th:first-child { position: sticky; left: 0; z-index: 1; background: #fff; box-shadow: 1px 0 0 var(--line); }
+.ctable thead th:first-child { background: var(--soft); }
+@media (max-width: 960px) { .ctable td:first-child, .ctable th:first-child { width: 120px; } }
+
+/* tighter still: fits a 1366x680 laptop screen */
+.compare { padding: 44px 0 70px; }
+.compare .kicker { margin-bottom: 8px; }
+.compare .sec-head { margin-bottom: 20px; max-width: 900px; }
+.compare .sec-head h2 { font-size: clamp(28px, 3vw, 38px); }
+.cmp-common { font-size: 14px !important; }
+.cmp-common b { color: var(--text); font-weight: 600; }
+.ctable thead th { padding-top: 10px; padding-bottom: 8px; }
+.ctable thead img { height: 52px; margin-bottom: 4px; }
+.ctable thead span { font-size: 15px; }
+.ctable th, .ctable td { padding: 8px 14px; }
+.ctable td:first-child, .ctable th:first-child { white-space: nowrap; }
