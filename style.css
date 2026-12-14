@@ -195,3 +195,6 @@ details p { color: var(--muted); margin-top: 12px; }
   .s-text p { font-size: 16px; }
   .fbot { justify-content: center; }
 }
+
+.call { margin-top: 22px; font-size: 18px; font-weight: 600; line-height: 2; }
+.call a:hover, .finfo a:hover { color: var(--green); }
