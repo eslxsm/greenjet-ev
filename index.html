@@ -3,195 +3,288 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GreenJet EV | Non-RTO Electric Scooters</title>
-<meta name="description" content="GreenJet EV Pvt Ltd – Non-RTO electric scooters. No licence, no number plate, no insurance. Lark, Zyro, Bharat and Spark.">
+<title>GreenJet EV — Non-RTO Electric Scooters | No Licence. No Registration.</title>
+<meta name="description" content="GreenJet EV Pvt Ltd builds Non-RTO electric scooters. No licence, no number plate, no insurance. Explore Lark, Zyro, Bharat and Spark.">
+<meta name="theme-color" content="#07110c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%2307110c'/%3E%3Cpath d='M35.2 13.6A15 15 0 1 0 39 24H25.5' fill='none' stroke='%232bd46b' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- NAV -->
-<header class="nav">
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a href="#home" class="brand">
-      <svg viewBox="0 0 64 64" class="mark"><use href="#gj"/></svg>
-      <span><b class="g">GREEN</b><b class="j">JET</b><small>ELECTRIC VEHICLES</small></span>
+    <a href="#top" class="logo" aria-label="GreenJet EV home">
+      <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#mark"/></svg>
+      <span class="logo-word">GREEN<b>JET</b></span>
     </a>
     <nav class="menu" id="menu">
-      <a href="#home">Home</a>
-      <a href="#dealer">Dealership</a>
-      <a href="#vehicles">Vehicles</a>
+      <a href="#models">Scooters</a>
       <a href="#features">Features</a>
-      <a href="#about">About Us</a>
+      <a href="#compare">Compare</a>
+      <a href="#why">Why GreenJet</a>
+      <a href="#dealer">Dealership</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a href="#dealer" class="btn-outline">Become a Dealer</a>
-    <button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
+    <div class="nav-cta">
+      <a href="tel:+919345421117" class="nav-phone"><i data-i="phone"></i>93454 21117</a>
+      <a href="#contact" class="btn btn-green btn-sm">Book a Test Ride</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span></button>
   </div>
 </header>
 
-<!-- HERO SLIDER -->
-<section class="hero" id="home">
-  <div class="slides" id="slides"></div>
-  <button class="arrow prev" id="prev" aria-label="Previous">&#8249;</button>
-  <button class="arrow next" id="next" aria-label="Next">&#8250;</button>
-  <div class="dots" id="dots"></div>
-</section>
-
-<!-- VEHICLE CARDS -->
-<section class="vehicles" id="vehicles">
-  <div class="wrap">
-    <div class="cards" id="cards"></div>
-  </div>
-</section>
-
-<!-- ADVANCED FEATURES -->
-<section class="adv" id="features">
-  <div class="wrap">
-    <h2 class="big">Advanced Features</h2>
-    <div class="adv-grid">
-      <div class="adv-col">
-        <div class="adv-item"><span class="ic">⚡</span><div><h4><em>01</em> Electric Drive</h4><p>A powerful hub motor gives instant torque and smooth, effortless control in city traffic.</p></div></div>
-        <div class="adv-item"><span class="ic">🔇</span><div><h4><em>02</em> Silent Power</h4><p>Quiet, vibration-free rides that cut noise pollution on your street.</p></div></div>
-      </div>
-      <div class="adv-logo"><svg viewBox="0 0 64 64"><use href="#gj"/></svg></div>
-      <div class="adv-col">
-        <div class="adv-item"><span class="ic">🌿</span><div><h4><em>03</em> Zero Emissions</h4><p>No petrol, no smoke: cleaner air for your family and your city.</p></div></div>
-        <div class="adv-item"><span class="ic">🪪</span><div><h4><em>04</em> Non-RTO Freedom</h4><p>No licence, no number plate and no insurance needed. Just buy and ride.</p></div></div>
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-glow" id="heroGlow"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="dot"></span>Non-RTO Electric Scooter</span>
+      <h1 class="hero-title"><span id="hName">Lark</span></h1>
+      <p class="hero-tag" id="hTag">Timeless styling. Effortless electric.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-green">Book a Test Ride <i data-i="arrow"></i></a>
+        <a href="#models" class="btn btn-ghost" id="hExplore">Explore Lark</a>
       </div>
     </div>
+    <div class="hero-visual">
+      <div class="hero-floor"></div>
+      <img id="hImg" src="assets/lark.webp" alt="GreenJet Lark electric scooter">
+    </div>
+  </div>
+  <div class="wrap hero-bottom">
+    <div class="hero-stats" id="hStats"></div>
+    <div class="hero-switch" id="hSwitch"></div>
   </div>
 </section>
 
-<!-- POWER & PRECISION -->
-<section class="power">
+<!-- ============ RIBBON ============ -->
+<div class="ribbon" aria-hidden="true">
+  <div class="ribbon-track" id="ribbon"></div>
+</div>
+
+<!-- ============ MODELS ============ -->
+<section class="sec models" id="models">
   <div class="wrap">
-    <span class="tag">Tailor Made</span>
-    <h2 class="big light">Power &amp; Precision</h2>
-    <div class="pgrid">
-      <div class="pcard"><div class="pimg" style="background-image:url(assets/lark.webp);background-size:260%;background-position:42% 4%"></div><h4>LED Headlamp</h4><p>A bright, efficient LED headlamp, with a projector option on Zyro, for safer night rides.</p></div>
-      <div class="pcard"><div class="pimg" style="background-image:url(assets/zyro.webp);background-size:250%;background-position:28% 92%"></div><h4>Disc Brake &amp; Tubeless Tyres</h4><p>Front disc and rear drum brakes on tubeless tyres give confident stopping.</p></div>
-      <div class="pcard"><div class="pimg" style="background-image:url(assets/spark.webp);background-size:230%;background-position:70% 40%"></div><h4>Comfortable Seat</h4><p>A wide, cushioned seat and 770 mm seat height suit both rider and pillion.</p></div>
-      <div class="pcard"><div class="pimg" style="background-image:url(assets/bharat.webp);background-size:230%;background-position:50% 40%"></div><h4>Strong ABS Body</h4><p>A high-strength tubular frame with a complete ABS body that lasts for years.</p></div>
+    <div class="sec-head">
+      <span class="kicker">The Range</span>
+      <h2>Find your GreenJet</h2>
+      <p>Four scooters with one promise: zero paperwork, zero petrol and zero compromise on comfort.</p>
+    </div>
+    <div class="mtabs" id="mTabs"></div>
+    <div class="mpanel" id="mPanel">
+      <div class="mstage">
+        <span class="mbadge" id="mBadge">Non-RTO</span>
+        <img id="mImg" src="assets/lark.webp" alt="">
+        <div class="mstage-floor"></div>
+      </div>
+      <div class="minfo">
+        <h3 id="mName">GreenJet Lark</h3>
+        <p class="mdesc" id="mDesc"></p>
+        <div class="mcolors">
+          <div class="mcolors-head"><span>Colour</span><b id="mColor"></b></div>
+          <div class="swatches" id="mSw"></div>
+        </div>
+        <div class="mspecs" id="mSpecs"></div>
+        <div class="mbtns">
+          <a href="#contact" class="btn btn-dark">Book a Test Ride <i data-i="arrow"></i></a>
+          <a href="#compare" class="btn btn-line">Compare models</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- WHY -->
-<section class="why" id="about">
-  <div class="wrap why-grid">
-    <div>
-      <span class="tag dark">Drive Electric</span>
-      <h2 class="big">For a Cleaner, and Brighter Future</h2>
-      <p class="about-txt">GreenJet EV Pvt Ltd makes affordable, stylish electric scooters for everyday India: students, homemakers, working professionals and senior citizens.</p>
-    </div>
-    <div>
-      <h3>Why Choose Us</h3>
-      <ul class="list lime">
-        <li><span>⚡</span>No Paperwork: Non-RTO models need no licence, registration or insurance.</li>
-        <li><span>₹</span>Cost-Effective: Running costs are a fraction of petrol, with minimal maintenance.</li>
-        <li><span>🔋</span>Flexible Batteries: Choose Lead Acid, LNMC, LMFP or LFP to suit your budget.</li>
-      </ul>
-    </div>
-    <div>
-      <h3>Smart Features</h3>
-      <ul class="list black">
-        <li><span>🔒</span>Secure: Anti-theft alarm, central locking, remote control and keyless entry.</li>
-        <li><span>⚙️</span>Smart Riding: Eco, City and Sports modes, cruise control and a reverse switch.</li>
-        <li><span>📟</span>Convenient: Digital display, USB charging port and a parking switch.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- NON RTO BENEFITS -->
-<section class="benefits">
+<!-- ============ FEATURES ============ -->
+<section class="sec dark features" id="features">
   <div class="wrap">
-    <h2 class="center">Non-RTO Benefits</h2>
-    <div class="uline"></div>
-    <div class="bgrid">
-      <div class="bcard"><b>🪪</b><h4>No Licence</h4><p>Anyone can ride, with no driving licence required.</p></div>
-      <div class="bcard"><b>🚫</b><h4>No Number Plate</h4><p>No RTO registration or paperwork.</p></div>
-      <div class="bcard"><b>🛡️</b><h4>No Insurance</h4><p>Save on yearly insurance premiums.</p></div>
-      <div class="bcard"><b>🔌</b><h4>Home Charging</h4><p>Plug into any home socket. Lead 6–8 hrs, Lithium 3–5 hrs.</p></div>
-      <div class="bcard"><b>🏋️</b><h4>200 kg Max Load</h4><p>Carries rider, pillion and shopping with ease.</p></div>
-      <div class="bcard"><b>🎨</b><h4>Many Colours</h4><p>Dark Green, Misty Grey, Sky Blue, Pista Green, Cherry Red and more.</p></div>
+    <div class="sec-head light">
+      <span class="kicker">Smart Features</span>
+      <h2>Everything you need.<br>Nothing you don't.</h2>
+      <p>Every GreenJet comes loaded as standard, with no costly add-ons.</p>
     </div>
+    <div class="fgrid" id="fGrid"></div>
   </div>
 </section>
 
-<!-- FAQ -->
-<section class="faq">
+<!-- ============ DETAILS ============ -->
+<section class="sec details">
   <div class="wrap">
-    <span class="tag">Do you have</span>
-    <h2 class="big">Any questions?</h2>
-    <div class="faq-grid" id="faq">
-      <details><summary>Do I need a licence to ride a GreenJet scooter?</summary><p>No. All GreenJet models are Non-RTO low-speed scooters, so you need no driving licence, number plate or insurance.</p></details>
-      <details><summary>How long does it take to charge?</summary><p>A lead-acid battery takes about 6–8 hours and a lithium (NMC) battery about 3–5 hours to fully charge from a normal home socket.</p></details>
-      <details><summary>Which battery options are available?</summary><p>You can choose Lead Acid, LNMC, LMFP or LFP batteries, at 48V, 60V or 72V depending on the model.</p></details>
-      <details><summary>What is the maximum load?</summary><p>Lark, Zyro and Spark carry up to 200 kg. Bharat carries up to 185 kg.</p></details>
-      <details><summary>What colours are available?</summary><p>Colours vary by model: Dark Green, Misty Grey, Sky Blue, Pista Green, Cherry Red, White, Blue, Red and Pink.</p></details>
-      <details><summary>How can I become a GreenJet dealer?</summary><p>Click "Become a Dealer" or fill in the enquiry form below, and our team will contact you with the details.</p></details>
+    <div class="sec-head">
+      <span class="kicker">Built to Last</span>
+      <h2>Engineered in the details</h2>
+    </div>
+    <div class="dgrid">
+      <figure class="dcard">
+        <div class="dimg" style="--img:url(assets/lark.webp);--size:300%;--pos:38% 6%"></div>
+        <figcaption><h4>LED Headlamp</h4><p>Bright, efficient LED lighting for safer night rides. Zyro gets a projector unit.</p></figcaption>
+      </figure>
+      <figure class="dcard">
+        <div class="dimg" style="--img:url(assets/zyro.webp);--size:280%;--pos:22% 96%"></div>
+        <figcaption><h4>Front Disc Brake</h4><p>A disc up front and a drum at the rear, on tubeless tyres, for confident stops.</p></figcaption>
+      </figure>
+      <figure class="dcard">
+        <div class="dimg" style="--img:url(assets/spark.webp);--size:220%;--pos:78% 38%"></div>
+        <figcaption><h4>Comfort Seat</h4><p>A long, cushioned seat at 770 mm height, comfortable for rider and pillion.</p></figcaption>
+      </figure>
+      <figure class="dcard">
+        <div class="dimg" style="--img:url(assets/bharat.webp);--size:210%;--pos:8% 40%"></div>
+        <figcaption><h4>Tough ABS Body</h4><p>A high-strength tubular frame inside a complete ABS body that's built for Indian roads.</p></figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<!-- CONTACT / DEALER -->
-<section class="contact" id="dealer">
-  <div class="wrap contact-grid" id="contact">
-    <div>
-      <span class="tag dark">Get in Touch</span>
-      <h2 class="big">Book a Test Ride or Become a Dealer</h2>
-      <p class="about-txt">Leave your details and the GreenJet team will call you back.</p>
-      <p class="call">📞 <a href="tel:+919345421117">+91 93454 21117</a> · <a href="tel:+918825445989">+91 88254 45989</a><br>✉️ <a href="mailto:mybharatgadi@gmail.com">mybharatgadi@gmail.com</a></p>
+<!-- ============ NUMBERS ============ -->
+<section class="numbers">
+  <div class="wrap ngrid">
+    <div><b data-count="200">0</b><span>kg max load</span></div>
+    <div><b data-count="170">0</b><span>mm ground clearance</span></div>
+    <div><b>3–5</b><span>hrs lithium charging</span></div>
+    <div><b data-count="0">0</b><span>licence or RTO paperwork</span></div>
+  </div>
+</section>
+
+<!-- ============ COMPARE ============ -->
+<section class="sec compare" id="compare">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Compare</span>
+      <h2>Side by side</h2>
+      <p>All models share disc brakes, hydraulic suspension, a hub motor and a complete ABS body.</p>
+    </div>
+    <div class="ctable-wrap"><table class="ctable" id="cTable"></table></div>
+  </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section class="sec why" id="why">
+  <div class="wrap why-in">
+    <div class="why-copy">
+      <span class="kicker">Why GreenJet</span>
+      <h2>Ride free. <br>Spend less. <br>Breathe easy.</h2>
+      <p>GreenJet EV Pvt Ltd makes electric mobility simple for everyone: students, homemakers, professionals and senior citizens. Our Non-RTO scooters let anyone ride, with no paperwork and no petrol.</p>
+      <a href="#contact" class="btn btn-dark">Talk to us <i data-i="arrow"></i></a>
+    </div>
+    <div class="why-cards" id="whyCards"></div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec faq" id="faq">
+  <div class="wrap faq-in">
+    <div class="sec-head left">
+      <span class="kicker">FAQ</span>
+      <h2>Questions, answered</h2>
+      <p>Can't find what you're looking for? Call us on <a href="tel:+919345421117">93454 21117</a>.</p>
+    </div>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+
+<!-- ============ DEALER ============ -->
+<section class="dealer" id="dealer">
+  <div class="wrap">
+    <div class="dealer-box">
+      <div>
+        <span class="kicker light">Partner with us</span>
+        <h2>Become a GreenJet dealer</h2>
+        <p>Demand for EVs is growing fast. We're appointing dealers and distributors and back them with stock, training and marketing support.</p>
+      </div>
+      <a href="#contact" class="btn btn-green btn-lg" data-interest="Dealership">Apply for Dealership <i data-i="arrow"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="sec contact" id="contact">
+  <div class="wrap contact-in">
+    <div class="contact-copy">
+      <span class="kicker">Get in touch</span>
+      <h2>Book your test ride</h2>
+      <p>Send us your details and we'll reply on WhatsApp, or call us directly.</p>
+      <div class="cards">
+        <a class="ccard" href="tel:+919345421117"><i data-i="phone"></i><div><span>Call us</span><b>+91 93454 21117</b></div></a>
+        <a class="ccard" href="tel:+918825445989"><i data-i="phone"></i><div><span>Call us</span><b>+91 88254 45989</b></div></a>
+        <a class="ccard" href="mailto:mybharatgadi@gmail.com"><i data-i="mail"></i><div><span>Email</span><b>mybharatgadi@gmail.com</b></div></a>
+        <a class="ccard" href="https://wa.me/919345421117" target="_blank" rel="noopener"><i data-i="whatsapp"></i><div><span>WhatsApp</span><b>Chat with us</b></div></a>
+      </div>
     </div>
     <form class="form" id="form">
-      <input required placeholder="Full Name">
-      <input required type="tel" placeholder="Phone Number">
-      <input placeholder="City">
-      <select>
-        <option>I'm interested in…</option>
-        <option>Test Ride – Lark</option><option>Test Ride – Zyro</option>
-        <option>Test Ride – Bharat</option><option>Test Ride – Spark</option>
-        <option>Dealership</option>
-      </select>
-      <button class="btn" type="submit">Submit</button>
-      <p class="ok" id="ok">Thank you! We'll get in touch shortly.</p>
+      <h3>Request a call back</h3>
+      <label><span>Full name</span><input name="name" required placeholder="Your name"></label>
+      <label><span>Phone number</span><input name="phone" required type="tel" placeholder="10-digit mobile number" pattern="[0-9+ ]{10,14}"></label>
+      <label><span>City</span><input name="city" placeholder="Your city"></label>
+      <label><span>I'm interested in</span>
+        <select name="interest" id="interest">
+          <option>Test ride – GreenJet Lark</option>
+          <option>Test ride – GreenJet Zyro</option>
+          <option>Test ride – GreenJet Bharat</option>
+          <option>Test ride – GreenJet Spark</option>
+          <option>Dealership</option>
+          <option>General enquiry</option>
+        </select>
+      </label>
+      <button class="btn btn-green btn-block" type="submit"><i data-i="whatsapp"></i> Send via WhatsApp</button>
+      <p class="form-note">Your details go only to the GreenJet team.</p>
     </form>
   </div>
 </section>
 
-<!-- FOOTER -->
+<!-- ============ FOOTER ============ -->
 <footer class="footer">
-  <div class="wrap fgrid">
-    <div>
-      <svg viewBox="0 0 64 64" class="fmark"><use href="#gj"/></svg>
-      <p>GreenJet EV makes electric scooters for a smart, eco-friendly ride. No licence, no number plate, no insurance.</p>
+  <div class="wrap foot-top">
+    <div class="foot-brand">
+      <a href="#top" class="logo logo-lg">
+        <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#mark"/></svg>
+        <span class="logo-word">GREEN<b>JET</b></span>
+      </a>
+      <p>GreenJet EV Pvt Ltd builds Non-RTO electric scooters for India. No licence, no number plate, no insurance: just ride.</p>
     </div>
-    <div><h4>Our Products</h4><a href="#vehicles">GreenJet Lark</a><a href="#vehicles">GreenJet Zyro</a><a href="#vehicles">GreenJet Bharat</a><a href="#vehicles">GreenJet Spark</a></div>
-    <div><h4>Company</h4><a href="#about">About Us</a><a href="#contact">Test Ride</a><a href="#features">Features</a><a href="#dealer">Dealership</a><a href="#contact">Contact</a></div>
-    <div class="finfo">
-      <div><span>📍</span><p><b>Head Office</b>GreenJet EV Pvt Ltd, Tamil Nadu, India</p></div>
-      <div><span>✉️</span><p><b>Send a Message</b><a href="mailto:mybharatgadi@gmail.com">mybharatgadi@gmail.com</a></p></div>
-      <div><span>📞</span><p><b>Make a Phone Call</b><a href="tel:+919345421117">+91 93454 21117</a><br><a href="tel:+918825445989">+91 88254 45989</a></p></div>
+    <div class="foot-col">
+      <h5>Scooters</h5>
+      <a href="#models" data-model="lark">GreenJet Lark</a>
+      <a href="#models" data-model="zyro">GreenJet Zyro</a>
+      <a href="#models" data-model="bharat">GreenJet Bharat</a>
+      <a href="#models" data-model="spark">GreenJet Spark</a>
+    </div>
+    <div class="foot-col">
+      <h5>Company</h5>
+      <a href="#why">About Us</a>
+      <a href="#features">Features</a>
+      <a href="#compare">Compare</a>
+      <a href="#dealer">Dealership</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="foot-col foot-contact">
+      <h5>Contact</h5>
+      <a href="tel:+919345421117"><i data-i="phone"></i>+91 93454 21117</a>
+      <a href="tel:+918825445989"><i data-i="phone"></i>+91 88254 45989</a>
+      <a href="mailto:mybharatgadi@gmail.com"><i data-i="mail"></i>mybharatgadi@gmail.com</a>
+      <span><i data-i="pin"></i>Tamil Nadu, India</span>
     </div>
   </div>
-  <div class="wrap fbot"><span>© 2026 GreenJet EV Pvt Ltd. All rights reserved.</span></div>
+  <div class="wrap foot-bot">
+    <span>© 2026 GreenJet EV Pvt Ltd. All rights reserved.</span>
+    <span>Non-RTO low-speed electric scooters</span>
+  </div>
 </footer>
 
-<a class="wa" href="https://wa.me/919345421117" target="_blank" aria-label="WhatsApp">
-  <svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>
-</a>
+<a class="wa-float" href="https://wa.me/919345421117" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i data-i="whatsapp"></i></a>
 
-<!-- GreenJet mark (original) -->
-<svg width="0" height="0" style="position:absolute">
+<!-- Logo mark -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <linearGradient id="gjg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7CFC4E"/><stop offset="1" stop-color="#16a34a"/></linearGradient>
-    <symbol id="gj" viewBox="0 0 64 64">
-      <circle cx="32" cy="32" r="29" fill="none" stroke="url(#gjg)" stroke-width="5"/>
-      <path d="M36 9 L17 36 h12 l-4 19 L47 27 H34 z" fill="url(#gjg)"/>
+    <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b6f35a"/><stop offset="1" stop-color="#1fbf5c"/>
+    </linearGradient>
+    <symbol id="mark" viewBox="0 0 48 48">
+      <path d="M35.2 13.6A15 15 0 1 0 39 24H25.5" fill="none" stroke="url(#mg)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M31 24l-4.5 7.5h4l-2 6 7-9h-4.2l2.2-4.5z" fill="url(#mg)"/>
     </symbol>
   </defs>
 </svg>
