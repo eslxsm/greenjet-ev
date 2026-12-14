@@ -191,51 +191,6 @@ if ($("#cTable") && !$("#cTable").children.length) {
   <tbody>${rows.map(r => `<tr><th scope="row">${r[0]}</th>${M.map(m => `<td>${r[1](m)}</td>`).join("")}</tr>`).join("")}</tbody>`;
 }
 
-/* ---------- Compare page: head to head ---------- */
-if ($("#h2h")) {
-  const sels = [...$$(".h2h-sel")];
-  const asked = (new URLSearchParams(location.search).get("m") || "").split(",").filter(k => M.some(m => m.key === k));
-  [...new Set([...asked, "lark", "spark", "yak", "zyro"])].slice(0, 3).forEach((k, i) => { sels[i].value = k; });
-  const dots = m => `<span class="dots">${m.colors.map(c => `<i style="background:${esc(COLORS[c])}" title="${esc(c)}"></i>`).join("")}</span><small>${m.colors.length} colour${m.colors.length > 1 ? "s" : ""}</small>`;
-  const ROWS = [
-    ["Type", m => esc(m.type)],
-    ["Max load", m => m.load + " kg", m => m.load, "max", "Most load"],
-    ["Weight (no battery)", m => m.weight ? esc(m.weight) : "—", m => m.weight ? parseFloat(m.weight) : null, "min", "Lightest"],
-    ["Voltage", m => esc(m.volt)],
-    ["Tyres F / R", m => esc(m.tyre)],
-    ["Brakes F / R", m => esc(m.brakes), m => m.brakes.split("Disc").length - 1, "max", "Dual disc"],
-    ["Headlamp", m => esc(m.lamp)],
-    ["Size H×L×W (mm)", m => esc(m.dim)],
-    ["Parking switch", m => m.parking ? "Yes" : "No", m => m.parking ? 1 : 0, "max", ""],
-    ["Colours", dots, m => m.colors.length, "max", "Most colours"]
-  ];
-  const render = () => {
-    const ms = sels.map(s => M.find(m => m.key === s.value));
-    $$(".h2h-card").forEach((c, i) => {
-      const m = ms[i];
-      c.style.setProperty("--glow", m.glow);
-      c.innerHTML = `<div class="h2h-img"><img src="${img(m.key)}" alt="GreenJet ${esc(m.name)} electric scooter" width="${m.img[0]}" height="${m.img[1]}"></div>
-        <small>GreenJet</small><h3>${esc(m.name)}</h3><p>${esc(m.tag)}</p>
-        <div class="h2h-btns"><a class="btn btn-dark btn-sm" href="${page(m.key)}">Details</a><a class="btn btn-line btn-sm" href="${B}/test-ride/?model=${m.key}">Test ride</a></div>`;
-    });
-    $("#h2hRows").innerHTML = ROWS.map(([label, show, score, dir, badge]) => {
-      const texts = ms.map(show), same = ms.every(m => show(m) === show(ms[0]));
-      let best = null;
-      if (score && !same) {
-        const vals = ms.map(score).filter(v => v !== null);
-        if (vals.length) best = dir === "max" ? Math.max(...vals) : Math.min(...vals);
-      }
-      return `<div class="h2h-row${same ? " same" : ""}"><div class="h2h-lab">${label}</div>${ms.map((m, i) => {
-        const win = best !== null && score(m) === best;
-        return `<div class="h2h-v${win ? " win" : ""}"><span>${texts[i]}</span>${win && badge ? `<em>${badge}</em>` : ""}</div>`;
-      }).join("")}</div>`;
-    }).join("");
-  };
-  sels.forEach(s => s.addEventListener("change", render));
-  $("#h2hDiff").addEventListener("change", e => $("#h2h").classList.toggle("diff-only", e.target.checked));
-  render();
-}
-
 /* ---------- Enquiry form → WhatsApp (input is URL-encoded, never injected into the page) ---------- */
 if ($("#interest")) $$("[data-interest]").forEach(a => a.addEventListener("click", () => { $("#interest").value = a.dataset.interest; }));
 const clean = v => String(v || "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, 120);
