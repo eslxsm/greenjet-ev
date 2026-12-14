@@ -1,94 +1,85 @@
-const C = {
-  "Dark Green": "#0b5e2e", "Misty Grey": "#7a7a7a", "Sky Blue": "#78aefc",
-  "Pista Green": "#45c3c3", "Cherry Red": "#d63a0e", "White": "#ffffff",
-  "Blue": "#2a5bd7", "Green": "#2a8248", "Red": "#d9441e", "Aqua Blue": "#18dcd4", "Pink": "#ef98a0"
+const models = [
+  { key: "lark", name: "GreenJet Lark", badge: "Classic Comfort", line: "Elegant Styling, Premium Round LED Headlamp",
+    img: "assets/lark.png", bg: "linear-gradient(135deg,#1f3b36 0%,#3f6f66 55%,#9cc7b8 100%)",
+    stats: [["200 KG", "Max Load"], ["60/72 V", "Voltage"], ["12\"", "Wheels"]] },
+  { key: "zyro", name: "GreenJet Zyro", badge: "Bold Design", line: "Chrome Accents with LED Projector Headlamp",
+    img: "assets/zyro.png", bg: "linear-gradient(135deg,#0d3440 0%,#1d6a77 55%,#8fd3d6 100%)",
+    stats: [["200 KG", "Max Load"], ["60/72 V", "Voltage"], ["12\"", "Wheels"]] },
+  { key: "bharat", name: "GreenJet Bharat", badge: "Sporty Rider", line: "Sharp, Agile and Built for Indian Roads",
+    img: "assets/bharat.png", bg: "linear-gradient(135deg,#2a1212 0%,#6e2a2a 55%,#d9a0a0 100%)",
+    stats: [["185 KG", "Max Load"], ["48–72 V", "Voltage"], ["12\"/10\"", "Wheels"]] },
+  { key: "spark", name: "GreenJet Spark", badge: "Urban Commuter", line: "Compact, Light and Easy in City Traffic",
+    img: "assets/spark.png", bg: "linear-gradient(135deg,#0f1f4a 0%,#2b4fa8 55%,#a7c0f2 100%)",
+    stats: [["200 KG", "Max Load"], ["48–72 V", "Voltage"], ["10\"", "Wheels"]] }
+];
+
+const specs = {
+  lark: { "Dimensions (H×L×W)": "1150 × 1920 × 710 mm", "Max Load": "200 kg", "Tyres (F/R)": "12\" / 12\"", "Voltage": "60V / 72V", "Headlamp": "LED", "Colours": "Dark Green, Misty Grey, Sky Blue, Pista Green" },
+  zyro: { "Dimensions (H×L×W)": "1150 × 1920 × 710 mm", "Max Load": "200 kg", "Tyres (F/R)": "12\" / 12\"", "Voltage": "60V / 72V", "Headlamp": "LED / Projector", "Colours": "Misty Grey, Sky Blue, Pista Green, Cherry Red, Dark Green" },
+  bharat: { "Dimensions (H×L×W)": "1130 × 1880 × 690 mm", "Max Load": "185 kg", "Tyres (F/R)": "12\" / 10\"", "Voltage": "48V / 60V / 72V", "Headlamp": "LED", "Colours": "White, Blue, Misty Grey, Green, Red, Sky Blue" },
+  spark: { "Dimensions (H×L×W)": "1130 × 1880 × 690 mm", "Max Load": "200 kg", "Tyres (F/R)": "10\" / 10\"", "Voltage": "48V / 60V / 72V", "Headlamp": "LED", "Colours": "Pink, Misty Grey, Sky Blue, Pista Green" }
 };
+const common = { "Ground Clearance": "170 mm", "Seat Height": "770 mm", "Weight (w/o battery)": "54.6 kg", "Brakes": "Front Disc / Rear Drum", "Suspension": "Telescopic / Hydraulic", "Motor": "Hub Motor", "Battery": "Lead / LNMC / LMFP / LFP", "Body": "Complete ABS" };
 
-const common = {
-  "Ground Clearance": "170 mm",
-  "Body Type": "Complete ABS Body",
-  "Seat Height": "770 mm",
-  "Weight (without battery)": "54.6 kg",
-  "Brakes (F/R)": "Front Disc / Rear Drum",
-  "Battery Type": "Lead / LNMC / LMFP / LFP",
-  "Suspension (F/R)": "Telescopic / Hydraulic",
-  "Motor": "Hub Motor",
-  "Charging Time": "Lead 6–8 hrs · Lithium 3–5 hrs"
-};
+const $ = s => document.querySelector(s);
 
-const models = {
-  lark: {
-    name: "Lark", tag: "Classic, elegant styling with a premium round LED headlamp.",
-    img: "assets/lark.jpg", brochure: "assets/lark-brochure.jpg",
-    colours: ["Dark Green", "Misty Grey", "Sky Blue", "Pista Green"],
-    specs: { "Dimensions (H×L×W)": "1150 × 1920 × 710 mm", "Max Load": "200 kg", "Tyre Size (F/R)": "12\" / 12\"", "Voltage": "60V / 72V", "Headlamp": "LED" }
-  },
-  zyro: {
-    name: "Zyro", tag: "Bold, chrome-accented design with an LED projector headlamp.",
-    img: "assets/zyro.jpg", brochure: "assets/zyro-brochure.jpg",
-    colours: ["Misty Grey", "Sky Blue", "Pista Green", "Cherry Red", "Dark Green"],
-    specs: { "Dimensions (H×L×W)": "1150 × 1920 × 710 mm", "Max Load": "200 kg", "Tyre Size (F/R)": "12\" / 12\"", "Voltage": "60V / 72V", "Headlamp": "LED / Projector" }
-  },
-  bharat: {
-    name: "Bharat", tag: "Sporty and agile, built for everyday Indian roads.",
-    img: "assets/bharat.jpg", brochure: "assets/bharat-brochure.jpg",
-    colours: ["White", "Blue", "Misty Grey", "Green", "Red", "Sky Blue"],
-    specs: { "Dimensions (H×L×W)": "1130 × 1880 × 690 mm", "Max Load": "185 kg", "Tyre Size (F/R)": "12\" / 10\"", "Voltage": "48V / 60V / 72V", "Headlamp": "LED" }
-  },
-  spark: {
-    name: "Spark", tag: "Compact, light and easy to handle in city traffic.",
-    img: "assets/spark.jpg", brochure: "assets/spark-brochure.jpg",
-    colours: ["Pink", "Misty Grey", "Sky Blue", "Pista Green"],
-    specs: { "Dimensions (H×L×W)": "1130 × 1880 × 690 mm", "Max Load": "200 kg", "Tyre Size (F/R)": "10\" / 10\"", "Voltage": "48V / 60V / 72V", "Headlamp": "LED" }
-  }
-};
-
-const $ = (s) => document.querySelector(s);
-
-function show(key) {
-  const m = models[key];
-  const box = $("#model");
-  box.classList.add("fade");
-  setTimeout(() => {
-    $("#m-img").src = m.img; $("#m-img").alt = "GreenJet " + m.name;
-    $("#m-name").textContent = m.name;
-    $("#m-tag").textContent = m.tag;
-    $("#m-brochure").href = m.brochure;
-    $("#m-colours").innerHTML = m.colours.map(c =>
-      `<span class="sw"><i style="background:${C[c]}"></i>${c}</span>`).join("");
-    const rows = Object.assign({}, m.specs, common);
-    $("#m-specs").innerHTML = Object.entries(rows).map(([k, v]) =>
-      `<tr><th>${k}</th><td>${v}</td></tr>`).join("");
-    box.classList.remove("fade");
-  }, 150);
-  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.model === key));
+// HERO
+$("#slides").innerHTML = models.map((m, i) => `
+  <div class="slide ${i === 0 ? "on" : ""}" style="background:${m.bg}">
+    <div class="wrap slide-in">
+      <div class="s-text">
+        <span class="badge"><i></i>${m.badge}</span>
+        <h1>${m.name}</h1>
+        <p>${m.line}</p>
+        <div class="s-stats">${m.stats.slice(0, 2).map(s => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div>
+        <button class="btn lime" onclick="openSpec('${m.key}')">View Specifications</button>
+      </div>
+      <img src="${m.img}" alt="${m.name}">
+    </div>
+  </div>`).join("");
+$("#dots").innerHTML = models.map((_, i) => `<button class="${i === 0 ? "on" : ""}" data-i="${i}"></button>`).join("");
+let cur = 0, timer;
+function go(i) {
+  cur = (i + models.length) % models.length;
+  document.querySelectorAll(".slide").forEach((s, j) => s.classList.toggle("on", j === cur));
+  document.querySelectorAll(".dots button").forEach((d, j) => d.classList.toggle("on", j === cur));
+  clearInterval(timer); timer = setInterval(() => go(cur + 1), 5000);
 }
+$("#prev").onclick = () => go(cur - 1);
+$("#next").onclick = () => go(cur + 1);
+document.querySelectorAll(".dots button").forEach(d => d.onclick = () => go(+d.dataset.i));
+go(0);
 
-document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => show(t.dataset.model)));
-document.querySelectorAll(".card").forEach(c => c.addEventListener("click", () => {
-  show(c.dataset.model);
-  $("#tabs").scrollIntoView({ behavior: "smooth", block: "start" });
-}));
-show("lark");
+// CARDS
+$("#cards").innerHTML = models.map(m => `
+  <div class="card">
+    <div class="cimg"><img src="${m.img}" alt="${m.name}"></div>
+    <div class="cstats">${m.stats.map(s => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div>
+    <h3>${m.name}</h3>
+    <p>${m.line}</p>
+    <button class="btn" onclick="openSpec('${m.key}')">Explore</button>
+  </div>`).join("");
 
-// mobile menu
-$("#burger").addEventListener("click", () => $("#links").classList.toggle("open"));
-document.querySelectorAll("#links a").forEach(a => a.addEventListener("click", () => $("#links").classList.remove("open")));
+// SPEC MODAL
+const modal = document.createElement("div");
+modal.className = "modal";
+modal.innerHTML = `<div class="mbox"><button class="mx" aria-label="Close">×</button><div class="mgrid"><img id="mimg"><div><h3 id="mname"></h3><table id="mtab"></table><a href="#contact" class="btn" id="mcta">Book a Test Ride</a></div></div></div>`;
+document.body.appendChild(modal);
+window.openSpec = key => {
+  const m = models.find(x => x.key === key);
+  $("#mimg").src = m.img; $("#mname").textContent = m.name;
+  $("#mtab").innerHTML = Object.entries({ ...specs[key], ...common }).map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("");
+  modal.classList.add("on");
+};
+modal.addEventListener("click", e => { if (e.target === modal || e.target.classList.contains("mx") || e.target.id === "mcta") modal.classList.remove("on"); });
 
-// nav shadow
-window.addEventListener("scroll", () => $("#nav").classList.toggle("scrolled", scrollY > 20));
+// MENU
+$("#burger").onclick = () => $("#menu").classList.toggle("open");
+document.querySelectorAll("#menu a").forEach(a => a.onclick = () => $("#menu").classList.remove("open"));
 
-// form
-$("#form").addEventListener("submit", (e) => {
-  e.preventDefault();
-  $("#ok").style.display = "block";
-  e.target.reset();
-});
+// FORM
+$("#form").addEventListener("submit", e => { e.preventDefault(); $("#ok").style.display = "block"; e.target.reset(); });
 
-// reveal on scroll
-const io = new IntersectionObserver((es) => es.forEach(en => {
-  if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-}), { threshold: 0.12 });
-document.querySelectorAll(".head, .feat, .card, .gallery img, .about-grid > *, .dealer-box").forEach(el => {
-  el.classList.add("reveal"); io.observe(el);
-});
+// REVEAL
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: .1 });
+document.querySelectorAll(".card,.adv-item,.pcard,.why-grid>div,.bcard,details,.big").forEach(el => { el.classList.add("rv"); io.observe(el); });
