@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/greenjet-ev/style.css?v=9620da6a">
+<link rel="stylesheet" href="/greenjet-ev/style.css?v=357468da">
 </head>
 <body class="sub home">
 <a class="skip" href="#main">Skip to content</a>
@@ -64,8 +64,7 @@
   <div class="nh-word" id="nhWord" aria-hidden="true">Lark</div>
   <div class="wrap nh-grid">
     <div class="nh-copy">
-      <span class="nh-pill"><span class="dot"></span>8 years in EV · 2-year warranty</span>
-      <h1>Non-RTO electric scooters, <span>built to last.</span></h1>
+      <h1><span class="nh-pill"><span class="dot"></span>Non-RTO electric scooters</span> Your daily ride, <span class="hl">made electric.</span></h1>
       <p class="nh-sub">Six GreenJet scooters for family, city and cargo. No licence, no registration, no petrol. From Harur, Tamil Nadu, and backed by 8 years of hands-on EV experience.</p>
       <div class="nh-btns">
         <a href="/greenjet-ev/test-ride/" class="btn btn-green btn-lg">Book a Test Ride <i data-i="arrow"></i></a>
@@ -75,17 +74,19 @@
         <li><i data-i="shield"></i>2-year warranty</li>
         <li><i data-i="plug"></i>Charge at home</li>
         <li><i data-i="idcard"></i>No licence needed</li>
+        <li><i data-i="wrench"></i>8 years in EV</li>
       </ul>
     </div>
     <div class="nh-stage">
       <div class="nh-disc" aria-hidden="true"></div>
+      <div class="nh-ring" aria-hidden="true"></div>
       <img id="hImg" src="/greenjet-ev/assets/lark.webp" alt="GreenJet Lark electric scooter" width="1026" height="1371" fetchpriority="high" decoding="async">
-      <div class="nh-card" id="nhCard" aria-live="polite">
-        <small>GreenJet</small>
-        <b id="hName">Lark</b>
-        <span id="hTag">Timeless styling. Effortless electric.</span>
-        <div class="nh-stats" id="hStats"></div>
-        <a href="/greenjet-ev/lark/" id="hExplore">Explore GreenJet Lark <i data-i="arrow"></i></a>
+      <ul class="nh-tags" id="hStats" aria-label="Key specifications"></ul>
+      <div class="nh-model" aria-live="polite">
+        <div class="nh-name"><small>GreenJet</small><b id="hName">Lark</b></div>
+        <p id="hTag">Timeless styling. Effortless electric.</p>
+        <div class="nh-dots" id="hDots" aria-hidden="true"></div>
+        <a href="/greenjet-ev/lark/" id="hExplore" class="nh-go" aria-label="Explore GreenJet Lark"><i data-i="arrow"></i></a>
       </div>
     </div>
   </div>
@@ -94,6 +95,30 @@
 
 <!-- ============ RIBBON ============ -->
 <div class="ribbon" aria-hidden="true"><div class="ribbon-track" id="ribbon"></div></div>
+
+<!-- ============ MATCH ============ -->
+<section class="sec match" id="match">
+  <div class="wrap match-in">
+    <div class="match-copy">
+      <span class="kicker">Quick match</span>
+      <h2>What will you use it for?</h2>
+      <p>Tap what matters most and we'll point you to the right GreenJet.</p>
+      <div class="match-chips" id="matchChips" role="group" aria-label="Choose how you'll use your scooter"></div>
+    </div>
+    <div class="match-result" id="matchResult" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ MODELS ============ -->
+<section class="sec range-sec" id="models">
+  <div class="wrap">
+    <div class="sec-top">
+      <div><span class="kicker">The range</span><h2>Find your GreenJet.</h2></div>
+      <a href="/greenjet-ev/compare/" class="btn btn-line">Compare all models <i data-i="arrow"></i></a>
+    </div>
+    <div class="mtiles"><a class="mtile" href="/greenjet-ev/lark/" style="--glow:#5fbf9a"><div class="mtile-top"><div><small>GreenJet</small><h3>Lark</h3><span class="type">Family scooter</span></div><span class="go"><i data-i="arrow"></i></span></div><div class="mimg"><img src="/greenjet-ev/assets/lark.webp" alt="GreenJet Lark electric scooter" width="1026" height="1371" loading="lazy" decoding="async"></div><div class="mk"><span>200 kg load</span><span>60V / 72V</span><span>12&quot; / 12&quot; tyres</span></div></a><a class="mtile" href="/greenjet-ev/zyro/" style="--glow:#38c6c6"><div class="mtile-top"><div><small>GreenJet</small><h3>Zyro</h3><span class="type">Style scooter</span></div><span class="go"><i data-i="arrow"></i></span></div><div class="mimg"><img src="/greenjet-ev/assets/zyro.webp" alt="GreenJet Zyro electric scooter" width="931" height="1375" loading="lazy" decoding="async"></div><div class="mk"><span>200 kg load</span><span>60V / 72V</span><span>12&quot; / 12&quot; tyres</span></div></a><a class="mtile" href="/greenjet-ev/bharat/" style="--glow:#e0524a"><div class="mtile-top"><div><small>GreenJet</small><h3>Bharat</h3><span class="type">Sporty scooter</span></div><span class="go"><i data-i="arrow"></i></span></div><div class="mimg"><img src="/greenjet-ev/assets/bharat.webp" alt="GreenJet Bharat electric scooter" width="1054" height="962" loading="lazy" decoding="async"></div><div class="mk"><span>185 kg load</span><span>48V / 60V / 72V</span><span>12&quot; / 10&quot; tyres</span></div></a><a class="mtile" href="/greenjet-ev/spark/" style="--glow:#4f7dff"><div class="mtile-top"><div><small>GreenJet</small><h3>Spark</h3><span class="type">City scooter</span></div><span class="go"><i data-i="arrow"></i></span></div><div class="mimg"><img src="/greenjet-ev/assets/spark.webp" alt="GreenJet Spark electric scooter" width="1036" height="1184" loading="lazy" decoding="async"></div><div class="mk"><span>200 kg load</span><span>48V / 60V / 72V</span><span>10&quot; / 10&quot; tyres</span></div></a><a class="mtile" href="/greenjet-ev/sport/" style="--glow:#9aa7b8"><div class="mtile-top"><div><small>GreenJet</small><h3>Sport</h3><span class="type">Sport scooter</span></div><span class="go"><i data-i="arrow"></i></span></div><div class="mimg"><img src="/greenjet-ev/assets/sport.webp" alt="GreenJet Sport electric scooter" width="952" height="1020" loading="lazy" decoding="async"></div><div class="mk"><span>185 kg load</span><span>48V / 60V / 72V</span><span>10/12&quot; / 10&quot; tyres</span></div></a><a class="mtile" href="/greenjet-ev/yak/" style="--glow:#2bd46b"><div class="mtile-top"><div><small>GreenJet</small><h3>Yak</h3><span class="type">Utility / cargo scooter</span></div><span class="go"><i data-i="arrow"></i></span></div><div class="mimg"><img src="/greenjet-ev/assets/yak.webp" alt="GreenJet Yak electric scooter" width="1389" height="816" loading="lazy" decoding="async"></div><div class="mk"><span>350 kg load</span><span>60V / 72V</span><span>12&quot; / 12&quot; tyres</span></div></a></div>
+  </div>
+</section>
 
 <!-- ============ WHY (BENTO) ============ -->
 <section class="sec bento-sec" id="why">
@@ -138,14 +163,33 @@
   </div>
 </section>
 
-<!-- ============ MODELS ============ -->
-<section class="sec range-sec" id="models">
-  <div class="wrap">
-    <div class="sec-top">
-      <div><span class="kicker">The range</span><h2>Find your GreenJet.</h2></div>
-      <a href="/greenjet-ev/compare/" class="btn btn-line">Compare all models <i data-i="arrow"></i></a>
+<!-- ============ SAVINGS ============ -->
+<section class="sec save" id="savings">
+  <div class="wrap save-in">
+    <div class="save-copy">
+      <span class="kicker light">Savings calculator</span>
+      <h2>See what you'd save.</h2>
+      <p>Compare running a petrol scooter with a GreenJet over your own daily distance.</p>
+      <form class="calc" id="calc">
+        <label class="km"><span>Daily distance <output id="kmOut" for="km">30 km</output></span><input type="range" id="km" aria-label="Daily distance in kilometres" min="5" max="100" step="5" value="30"></label>
+        <div class="row3">
+          <label><span>Petrol price (₹/litre)</span><input type="number" id="pp" value="101" min="50" max="200" inputmode="decimal"></label>
+          <label><span>Petrol scooter (km/litre)</span><input type="number" id="pm" value="45" min="10" max="120" inputmode="decimal"></label>
+          <label><span>Electricity (₹/unit)</span><input type="number" id="ep" value="8" min="1" max="30" inputmode="decimal"></label>
+        </div>
+      </form>
+      <p class="save-note">Estimate only. Assumes about 3 units of electricity per 100 km. Real use depends on the model, battery, load and riding style. Change any value to match yours.</p>
     </div>
-    <div class="mtiles"><a class="mtile" href="/greenjet-ev/lark/" style="--glow:#5fbf9a"><div class="mtile-top"><div><small>GreenJet</small><h3>Lark</h3><span class="type">Family scooter</span></div><span class="go"><i data-i="arrow"></i></span></div><div class="mimg"><img src="/greenjet-ev/assets/lark.webp" alt="GreenJet Lark electric scooter" width="1026" height="1371" loading="lazy" decoding="async"></div><div class="mk"><span>200 kg load</span><span>60V / 72V</span><span>12&quot; / 12&quot; tyres</span></div></a><a class="mtile" href="/greenjet-ev/zyro/" style="--glow:#38c6c6"><div class="mtile-top"><div><small>GreenJet</small><h3>Zyro</h3><span class="type">Style scooter</span></div><span class="go"><i data-i="arrow"></i></span></div><div class="mimg"><img src="/greenjet-ev/assets/zyro.webp" alt="GreenJet Zyro electric scooter" width="931" height="1375" loading="lazy" decoding="async"></div><div class="mk"><span>200 kg load</span><span>60V / 72V</span><span>12&quot; / 12&quot; tyres</span></div></a><a class="mtile" href="/greenjet-ev/bharat/" style="--glow:#e0524a"><div class="mtile-top"><div><small>GreenJet</small><h3>Bharat</h3><span class="type">Sporty scooter</span></div><span class="go"><i data-i="arrow"></i></span></div><div class="mimg"><img src="/greenjet-ev/assets/bharat.webp" alt="GreenJet Bharat electric scooter" width="1054" height="962" loading="lazy" decoding="async"></div><div class="mk"><span>185 kg load</span><span>48V / 60V / 72V</span><span>12&quot; / 10&quot; tyres</span></div></a><a class="mtile" href="/greenjet-ev/spark/" style="--glow:#4f7dff"><div class="mtile-top"><div><small>GreenJet</small><h3>Spark</h3><span class="type">City scooter</span></div><span class="go"><i data-i="arrow"></i></span></div><div class="mimg"><img src="/greenjet-ev/assets/spark.webp" alt="GreenJet Spark electric scooter" width="1036" height="1184" loading="lazy" decoding="async"></div><div class="mk"><span>200 kg load</span><span>48V / 60V / 72V</span><span>10&quot; / 10&quot; tyres</span></div></a><a class="mtile" href="/greenjet-ev/sport/" style="--glow:#9aa7b8"><div class="mtile-top"><div><small>GreenJet</small><h3>Sport</h3><span class="type">Sport scooter</span></div><span class="go"><i data-i="arrow"></i></span></div><div class="mimg"><img src="/greenjet-ev/assets/sport.webp" alt="GreenJet Sport electric scooter" width="952" height="1020" loading="lazy" decoding="async"></div><div class="mk"><span>185 kg load</span><span>48V / 60V / 72V</span><span>10/12&quot; / 10&quot; tyres</span></div></a><a class="mtile" href="/greenjet-ev/yak/" style="--glow:#2bd46b"><div class="mtile-top"><div><small>GreenJet</small><h3>Yak</h3><span class="type">Utility / cargo scooter</span></div><span class="go"><i data-i="arrow"></i></span></div><div class="mimg"><img src="/greenjet-ev/assets/yak.webp" alt="GreenJet Yak electric scooter" width="1389" height="816" loading="lazy" decoding="async"></div><div class="mk"><span>350 kg load</span><span>60V / 72V</span><span>12&quot; / 12&quot; tyres</span></div></a></div>
+    <div class="save-out" aria-live="polite">
+      <span class="so-label">You could save about</span>
+      <b id="saveYear">₹0</b>
+      <span class="so-label">every year</span>
+      <div class="bars">
+        <div class="bar-row"><span>Petrol / month</span><div class="bar"><i id="barP"></i></div><b id="costP">₹0</b></div>
+        <div class="bar-row ev"><span>GreenJet / month</span><div class="bar"><i id="barE"></i></div><b id="costE">₹0</b></div>
+      </div>
+      <a href="/greenjet-ev/scooters/" class="btn btn-green">Find your GreenJet <i data-i="arrow"></i></a>
+    </div>
   </div>
 </section>
 
@@ -292,6 +336,6 @@
 </svg>
 
 <script src="/greenjet-ev/data.js?v=919d52c5" defer></script>
-<script src="/greenjet-ev/script.js?v=d7834beb" defer></script>
+<script src="/greenjet-ev/script.js?v=3af3a594" defer></script>
 </body>
 </html>

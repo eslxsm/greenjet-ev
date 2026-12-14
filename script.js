@@ -63,22 +63,68 @@ if ($("#hSwitch")) {
     </button>`).join("");
   const hero = (i, user) => {
     hi = (i + M.length) % M.length;
-    const m = M[hi], im = $("#hImg"), card = $("#nhCard");
-    if (user !== undefined) { im.classList.add("out"); card.classList.add("out"); }
+    const m = M[hi], im = $("#hImg"), info = $(".nh-model"), tags = $("#hStats");
+    if (user !== undefined) [im, info, tags].forEach(x => x.classList.add("out"));
     setTimeout(() => {
       im.src = img(m.key); im.alt = `GreenJet ${m.name} electric scooter`;
-      $("#hName").textContent = m.name; $("#hTag").textContent = m.tag; $("#nhWord").textContent = m.name;
-      const ex = $("#hExplore"); ex.firstChild.textContent = `Explore GreenJet ${m.name} `; ex.href = page(m.key);
-      $("#hStats").innerHTML = [[m.load + " kg", "Max load"], [m.volt, "Voltage"], [m.tyre, "Tyres F / R"]]
-        .map(s => `<div><b>${esc(s[0])}</b><span>${s[1]}</span></div>`).join("");
+      $("#hName").textContent = m.name; $("#hTag").textContent = m.tag;
+      const ex = $("#hExplore"); ex.href = page(m.key); ex.setAttribute("aria-label", `Explore GreenJet ${m.name}`);
+      tags.innerHTML = [[m.load + " kg", "Max load"], [m.volt, "Voltage"], [m.tyre, "Tyres F / R"]]
+        .map((s, k) => `<li class="t${k + 1}"><b>${esc(s[0])}</b><span>${s[1]}</span></li>`).join("");
+      $("#hDots").innerHTML = m.colors.map(c => `<i style="background:${esc(COLORS[c])}" title="${esc(c)}"></i>`).join("");
       stage.style.setProperty("--glow", m.glow);
-      im.classList.remove("out"); card.classList.remove("out");
+      [im, info, tags].forEach(x => x.classList.remove("out"));
     }, user === undefined ? 0 : 280);
     $$(".hs").forEach((b, j) => b.classList.toggle("on", j === hi));
     clearTimeout(hTimer); hTimer = setTimeout(() => hero(hi + 1, false), 6000);
   };
   $$(".hs").forEach(b => b.onclick = () => hero(+b.dataset.i, true));
   hero(0);
+}
+
+/* ---------- Quick match (home) ---------- */
+if ($("#matchChips")) {
+  const USES = [
+    ["family", "Family trips", "lark", "A roomy floorboard, 12-inch wheels and a 200 kg load: room for two riders and the shopping."],
+    ["city", "Daily commute", "spark", "Light and nimble, with cruise control, a parking switch and Eco, City and Sports modes."],
+    ["style", "Turning heads", "zyro", "Sharp, chrome-accented styling with an LED projector headlamp."],
+    ["sporty", "Sporty looks", "bharat", "Aggressive styling, a parking switch and voltage options from 48V to 72V."],
+    ["bold", "Something different", "sport", "Bold looks with a choice of 10- or 12-inch front wheel and up to 72V."],
+    ["cargo", "Deliveries & business", "yak", "Carries up to 350 kg, with a front basket, a long cargo carrier and disc brakes at both ends."]
+  ];
+  $("#matchChips").innerHTML = USES.map((u, i) => `<button type="button" data-u="${i}" aria-pressed="false">${esc(u[1])}</button>`).join("");
+  const pick = i => {
+    const u = USES[i], m = M.find(x => x.key === u[2]), box = $("#matchResult");
+    $$("#matchChips button").forEach(b => { const on = +b.dataset.u === i; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    box.classList.add("out");
+    setTimeout(() => {
+      box.style.setProperty("--glow", m.glow);
+      box.innerHTML = `<div class="mr-img"><img src="${img(m.key)}" alt="GreenJet ${esc(m.name)} electric scooter" width="${m.img[0]}" height="${m.img[1]}" loading="lazy"></div>
+        <div class="mr-body"><span class="mr-for">Best for ${esc(u[1].toLowerCase())}</span><h3><small>GreenJet</small> ${esc(m.name)}</h3><p>${esc(u[3])}</p>
+        <div class="mr-specs"><span>${m.load} kg load</span><span>${esc(m.volt)}</span><span>${esc(m.tyre)} tyres</span></div>
+        <div class="mr-btns"><a class="btn btn-dark btn-sm" href="${page(m.key)}">View details</a><a class="btn btn-line btn-sm" href="${B}/test-ride/?model=${m.key}">Book a test ride</a></div></div>`;
+      box.classList.remove("out");
+    }, 200);
+  };
+  $$("#matchChips button").forEach(b => b.onclick = () => pick(+b.dataset.u));
+  pick(0);
+}
+
+/* ---------- Savings calculator (home) ---------- */
+if ($("#calc")) {
+  const rupee = n => "₹" + Math.round(n).toLocaleString("en-IN");
+  const num = (id, d) => { const v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : d; };
+  const calc = () => {
+    const km = num("#km", 30) * 30, pp = num("#pp", 101), pm = num("#pm", 45), ep = num("#ep", 8);
+    const petrol = km / pm * pp, ev = km / 100 * 3 * ep, save = Math.max(0, petrol - ev);
+    $("#kmOut").textContent = $("#km").value + " km";
+    $("#saveYear").textContent = rupee(save * 12);
+    $("#costP").textContent = rupee(petrol); $("#costE").textContent = rupee(ev);
+    $("#barP").style.width = "100%"; $("#barE").style.width = Math.max(3, ev / petrol * 100) + "%";
+  };
+  $("#calc").addEventListener("input", calc);
+  $("#calc").addEventListener("submit", e => e.preventDefault());
+  calc();
 }
 
 /* ---------- Ribbon ---------- */
