@@ -198,3 +198,8 @@ details p { color: var(--muted); margin-top: 12px; }
 
 .call { margin-top: 22px; font-size: 18px; font-weight: 600; line-height: 2; }
 .call a:hover, .finfo a:hover { color: var(--green); }
+
+/* scooters sit on the bottom edge so cropped tyres meet the frame */
+.slide img { align-self: end; max-height: 640px; }
+.cimg { align-items: flex-end; padding: 16px 16px 0; }
+@media (max-width: 900px) { .slide img { align-self: center; } }
