@@ -51,7 +51,7 @@ const M = [
   { key: "bharat", name: "Bharat", tag: "Sporty. Agile. Made for India.", glow: "#e0524a",
     desc: "A sporty scooter with aggressive styling, a parking switch and voltage options from 48V to 72V, built for India's roads.",
     colors: ["White", "Blue", "Misty Grey", "Green", "Red", "Sky Blue"],
-    dim: "1130 × 1880 × 690", load: 185, tyre: "12\" / 10\"", volt: "48V / 60V / 72V", lamp: "LED", weight: "62 kg", brakes: "Disc / Drum" },
+    dim: "1130 × 1880 × 690", load: 185, tyre: "12\" / 10\"", volt: "48V / 60V / 72V", lamp: "LED", brakes: "Disc / Drum" },
   { key: "spark", name: "Spark", tag: "Compact. Light. City-smart.", glow: "#4f7dff",
     desc: "Nimble and easy to handle, Spark is the ideal city commuter, with a parking switch, cruise control and Eco, City and Sports modes.",
     colors: ["Pink", "Misty Grey", "Sky Blue", "Pista Green"],
@@ -59,7 +59,7 @@ const M = [
   { key: "sport", name: "Sport", tag: "Sharp looks. Sporty heart.", glow: "#9aa7b8",
     desc: "Sharp, sporty styling with a bold LED headlamp, a choice of 10- or 12-inch front wheel and voltage options from 48V to 72V. Made for riders who like to stand out.",
     colors: ["Peacock Green", "Pista Green", "Red", "Grey", "Blue"],
-    dim: "1130 × 1880 × 690", load: 185, tyre: "10/12\" / 10\"", volt: "48V / 60V / 72V", lamp: "LED", weight: "62 kg", brakes: "Disc / Drum" },
+    dim: "1130 × 1880 × 690", load: 185, tyre: "10/12\" / 10\"", volt: "48V / 60V / 72V", lamp: "LED", brakes: "Disc / Drum" },
   { key: "yak", name: "Yak", tag: "Built to carry. Built to earn.", glow: "#2bd46b",
     desc: "A heavy-duty utility e-scooter with a front basket, a long cargo carrier and disc brakes at both ends. It carries up to 350 kg, ideal for deliveries, shops and small businesses.",
     colors: ["Black"],
@@ -144,7 +144,7 @@ function model(k) {
     $("#mSpecs").innerHTML = [
       ["weight", m.load + " kg", "Max load"], ["battery", m.volt, "Voltage"], ["tyre", m.tyre, "Tyres F / R"],
       ["led", m.lamp, "Headlamp"], ["weight", m.weight, "Weight (w/o battery)"], ["disc", m.brakes, "Brakes F / R"]
-    ].map(s => `<div class="spec">${svg(s[0])}<div><b>${s[1]}</b><span>${s[2]}</span></div></div>`).join("");
+    ].filter(s => s[1]).map(s => `<div class="spec">${svg(s[0])}<div><b>${s[1]}</b><span>${s[2]}</span></div></div>`).join("");
     p.classList.remove("swap");
   }, 220);
   $$("#mTabs button").forEach(b => b.classList.toggle("on", b.dataset.k === k));
@@ -167,7 +167,7 @@ $$(".qa .q").forEach(b => b.onclick = () => b.parentElement.classList.toggle("op
 const rows = [
   ["Dimensions H×L×W (mm)", m => m.dim], ["Max load", m => m.load + " kg"], ["Tyres (F / R)", m => m.tyre],
   ["Voltage", m => m.volt], ["Headlamp", m => m.lamp], ["Ground clearance", () => "170 mm"], ["Seat height", () => "770 mm"],
-  ["Weight (without battery)", m => m.weight], ["Brakes (F / R)", m => m.brakes], ["Parking switch", m => (m.key === "bharat" || m.key === "spark") ? "✓" : "—"],
+  ["Weight (without battery)", m => m.weight || "—"], ["Brakes (F / R)", m => m.brakes], ["Parking switch", m => (m.key === "bharat" || m.key === "spark") ? "✓" : "—"],
   ["Colours", m => `<span class="dots">${m.colors.map(c => `<i style="background:${COLORS[c]}" title="${c}"></i>`).join("")}</span>`]
 ];
 $("#cTable").innerHTML = `<thead><tr><th></th>${M.map(m => `<th><img src="assets/${m.key}.webp" alt=""><span>${m.name}</span></th>`).join("")}</tr></thead>
