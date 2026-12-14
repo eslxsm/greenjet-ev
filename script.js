@@ -1,15 +1,15 @@
 const models = [
   { key: "lark", name: "GreenJet Lark", badge: "Classic Comfort", line: "Elegant Styling, Premium Round LED Headlamp",
-    img: "assets/lark.png", bg: "linear-gradient(135deg,#1f3b36 0%,#3f6f66 55%,#9cc7b8 100%)",
+    img: "assets/lark.webp", bg: "linear-gradient(135deg,#1f3b36 0%,#3f6f66 55%,#9cc7b8 100%)",
     stats: [["200 KG", "Max Load"], ["60/72 V", "Voltage"], ["12\"", "Wheels"]] },
   { key: "zyro", name: "GreenJet Zyro", badge: "Bold Design", line: "Chrome Accents with LED Projector Headlamp",
-    img: "assets/zyro.png", bg: "linear-gradient(135deg,#0d3440 0%,#1d6a77 55%,#8fd3d6 100%)",
+    img: "assets/zyro.webp", bg: "linear-gradient(135deg,#0d3440 0%,#1d6a77 55%,#8fd3d6 100%)",
     stats: [["200 KG", "Max Load"], ["60/72 V", "Voltage"], ["12\"", "Wheels"]] },
   { key: "bharat", name: "GreenJet Bharat", badge: "Sporty Rider", line: "Sharp, Agile and Built for Indian Roads",
-    img: "assets/bharat.png", bg: "linear-gradient(135deg,#2a1212 0%,#6e2a2a 55%,#d9a0a0 100%)",
+    img: "assets/bharat.webp", bg: "linear-gradient(135deg,#2a1212 0%,#6e2a2a 55%,#d9a0a0 100%)",
     stats: [["185 KG", "Max Load"], ["48–72 V", "Voltage"], ["12\"/10\"", "Wheels"]] },
   { key: "spark", name: "GreenJet Spark", badge: "Urban Commuter", line: "Compact, Light and Easy in City Traffic",
-    img: "assets/spark.png", bg: "linear-gradient(135deg,#0f1f4a 0%,#2b4fa8 55%,#a7c0f2 100%)",
+    img: "assets/spark.webp", bg: "linear-gradient(135deg,#0f1f4a 0%,#2b4fa8 55%,#a7c0f2 100%)",
     stats: [["200 KG", "Max Load"], ["48–72 V", "Voltage"], ["10\"", "Wheels"]] }
 ];
 
